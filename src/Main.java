@@ -35,7 +35,7 @@ public class Main {
                     funcionesLista.eliminarTarea(scanner, listaTareas);
                     break;
                 case 4:
-                    funcionesLista.marcarTarea();
+                    funcionesLista.marcarTarea(scanner, listaTareas);
                     break;
                 case 5:
                     funcionesLista.listarTarea(listaTareas);

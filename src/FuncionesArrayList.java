@@ -27,16 +27,18 @@ public class FuncionesArrayList {
         System.out.println("Que tarea quiere editar?");
         System.out.print("Id:");
         ingresarId = Integer.parseInt(scanner.nextLine());
-        int i = ingresarId;
+        Tarea t = listaTarea.get(ingresarId-1);
+        boolean tareaEncontrada = t.getId() == ingresarId;
+        if (tareaEncontrada){
 
-        Tarea t = listaTarea.get(i-1);
-        System.out.println(t.getId() + " - " +t.getDescripcion());
-        System.out.print("Introduzca el cambio de tarea:");
-        ingresarDescripcion = scanner.nextLine();
+            System.out.println(t.getId() + " - " +t.getDescripcion());
+            System.out.print("Introduzca el cambio de tarea:");
+            ingresarDescripcion = scanner.nextLine();
 
-        t.setDescripcion(ingresarDescripcion);
-
-        //AGREGAR CONDICION SI NO SE ENCUENTRA LA TAREA
+            t.setDescripcion(ingresarDescripcion);
+        }else {
+            System.out.println("No se encontró.");
+        }
 
     }
     public void eliminarTarea(Scanner scanner, List<Tarea> listaTarea){ //FALTA COMPLETAR
@@ -47,13 +49,6 @@ public class FuncionesArrayList {
         System.out.println("Que tarea quiere eliminar?");
         System.out.print("Id:");
         ingresarId = Integer.parseInt(scanner.nextLine());
-        int i = ingresarId;
-
-        /*
-        listaTarea.remove(t);
-        t = null;
-        System.out.println("Objeto eliminado");
-         */
 
         boolean tareaBorrada = listaTarea.removeIf(t -> t.getId() == ingresarId);
         if (tareaBorrada) {
@@ -62,10 +57,29 @@ public class FuncionesArrayList {
             System.out.println("No se encontró.");
         }
     }
-    public void marcarTarea(){ //FALTA COMPLETAR
+    public void marcarTarea(Scanner scanner, List<Tarea> listaTarea){ //FALTA COMPLETAR
         System.out.println("-------------------\n" +
                            "    Marcar Tarea   \n" +
                            "-------------------");
+
+        Tarea t;
+
+        if (listaTarea.isEmpty()){
+            System.out.println("No se encontaron tareas");
+
+        } else if (!listaTarea.isEmpty()) {
+            System.out.println("Que tarea quiere marcar?");
+            System.out.print("Id:");
+            ingresarId = Integer.parseInt(scanner.nextLine());
+
+            t = listaTarea.get(ingresarId - 1);
+            if (!t.getEstado()){
+                t.marcarTarea();
+                System.out.println("Se marcó la tarea");
+            }
+        }
+
+
     }
     public  void listarTarea(List<Tarea> listaTarea){ //FUNCIONA BIEN
         System.out.println("-------------------\n" +
@@ -75,17 +89,11 @@ public class FuncionesArrayList {
         if (!listaTarea.isEmpty()){
             for (int i = 0; i < listaTarea.size(); i++) {
                 Tarea t = listaTarea.get(i); //Crear la variable para obtener el objeto actual de i.
-                System.out.println(t.getId() + " - " +t.getDescripcion());
+                System.out.println(t.getId() + " - " +t.getDescripcion()+ " - " +t.getEstado());
             }
         } else {
             System.out.println("No se encontaron tareas");
         }
-        /*
-        for (int i = 0; i < listaTarea.size(); i++) {
-            Tarea t = listaTarea.get(i); //Crear la variable para obtener el objeto actual de i.
-            System.out.println(t.getId() + " - " +t.getDescripcion());
-        }
-         */
 
     }
 }

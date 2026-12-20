@@ -24,6 +24,14 @@ public class Tarea {
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
     }
+
+    public boolean getEstado() {
+        return estado;
+    }
+
+    public void marcarTarea(){
+        this.estado = true;
+    }
     /*
     public void agregarTarea(){
 
