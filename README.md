@@ -19,10 +19,3 @@ Proyecto pequeño y ligero que permite gestionar tareas desde la línea de coman
 - **Java 21** o superior
 - IntelliJ IDEA (recomendado) u otro IDE/compilador de Java
 
-## Cómo ejecutar
-
-### Desde IntelliJ IDEA
-
-1. Abre el proyecto en IntelliJ.
-2. Localiza la clase principal (normalmente `Main.java` o `App.java`).
-3. Haz clic derecho → **Run**.
