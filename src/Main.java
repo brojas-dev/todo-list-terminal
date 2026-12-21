@@ -22,7 +22,7 @@ public class Main {
             System.out.println("5- Listar tareas");
             System.out.println("6- Salir");
 
-            opcionSeleccionada = Integer.parseInt(scanner.nextLine()); //Para evitar el salto de linea del nextInt().
+            opcionSeleccionada = Funciones.leerEntero(scanner, "Ingrese su elección:");
 
             switch (opcionSeleccionada){
                 case 1:

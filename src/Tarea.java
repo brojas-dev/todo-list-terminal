@@ -32,21 +32,4 @@ public class Tarea {
     public void marcarTarea(){
         this.estado = true;
     }
-    /*
-    public void agregarTarea(){
-
-    }
-    public void editarTarea(){
-
-    }
-    public void eliminarTarea(){
-
-    }
-    public void marcarTarea(){
-
-    }
-    public void listarTarea(){
-
-    }
-    */
 }
